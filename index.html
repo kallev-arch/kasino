@@ -58,7 +58,7 @@ switch(game.type){
 case"slots":{const a=Array.from({length:3},()=>game.symbols[rand(game.symbols.length)]);visual=a.join("　");const count=a.filter(x=>x===a[0]).length;if(count===3){payout=game.id==="slots_diamond"&&a[0]==="💎"?8:game.id==="slots_mega_joker"&&a[0]==="🃏"?10:5;label="Kolme samaa!";}else if(new Set(a).size===2){payout=2;label="Kaksi samaa!";}else label="Ei voittoa.";break}
 case"blackjack":{const p=[card(),card()],d=[card(),card()];while(handValue(p)<17)p.push(card());while(handValue(d)<17)d.push(card());const pv=handValue(p),dv=handValue(d);visual="SINÄ "+pv+"　·　JAKAJA "+dv;if(pv>21)label="Yli 21 — jakaja voitti.";else if(dv>21||pv>dv){payout=2;label="Blackjack-voitto!";}else if(pv===dv){payout=1;label="Tasapeli — panos palautuu.";}else label="Jakaja voitti.";break}
 case"poker":{const [m,l]=pokerResult();payout=m;label=l;visual="🂠　🂠　🂠　🂠　🂠";break}
-case"roulette":{const red=rand(2)===0;visual=red?"🔴 PUNAINEN":"⚫ MUSTA";payout=2;label="Oikea väri!";break}
+case"roulette":{const chosen=rand(2)===0,red=rand(2)===0;visual=(chosen?"PANOS 🔴":"PANOS ⚫")+"　·　"+(red?"TULOS 🔴":"TULOS ⚫");payout=chosen===red?2:0;label=chosen===red?"Oikea väri!":"Väärä väri.";break}
 case"baccarat":{const p=rand(10),d=rand(10);visual="PELAAJA "+p+"　·　PANKKIIRI "+d;if(p>d){payout=2;label="Pelaaja voitti!";}else if(d>p){label="Pankkiiri voitti.";}else{payout=1;label="Tasapeli — panos palautuu.";}break}
 case"keno":{const hits=rand(6);visual="OSUMAT "+hits+" / 5";payout=hits===5?8:hits===4?3:hits===3?1.5:hits===2?.5:0;label=hits+" numeroa osui.";break}
 case"mines":{const safe=rand(5)!==0;visual=safe?"💎 TURVASSA":"💣 MIINA";payout=safe?1.5:0;label=safe?"Löysit timantin!":"Miina räjähti!";break}
