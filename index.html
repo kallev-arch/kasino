@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>Kasino — Play for fun</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#121827;--panel2:#182238;--line:#28344b;--muted:#91a0b9;--text:#f4f7ff;--gold:#ffc857;--pink:#ff4d9d;--cyan:#49e4dc;--green:#70e1a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26345c 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(5vw,20px);border-bottom:1px solid #ffffff12;background:#090b14bb;backdrop-filter:blur(14px);position:sticky;top:0;z-index:3}
+.brand{font-weight:900;letter-spacing:.08em;font-size:20px}.brand b{color:var(--gold)}.pill{border:1px solid #70e1a155;color:var(--green);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}
+main{width:min(1120px,92vw);margin:38px auto 70px}.hero{text-align:center;margin:28px 0 34px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:10px 0;background:linear-gradient(90deg,#fff,var(--gold),var(--pink));background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 20px;min-width:145px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.stat strong{font-size:22px;color:var(--gold)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{background:linear-gradient(145deg,#172136,#101625);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px #0004}.panel h2{margin:0 0 6px;font-size:20px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.game-tabs{display:flex;gap:8px;margin-bottom:16px}.tab,button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:800}.tab{background:#202b40;color:#aab8cf}.tab.active{background:#3a2c25;color:var(--gold);outline:1px solid #ffc85766}
+.machine{border:1px solid #ffffff17;background:radial-gradient(ellipse at center,#26324c,#0d1320 75%);border-radius:16px;padding:24px;text-align:center;min-height:190px;display:grid;place-items:center}.reels{display:flex;gap:10px;justify-content:center}.reel{width:clamp(64px,12vw,92px);height:94px;display:grid;place-items:center;background:linear-gradient(#fff,#dbe4f3);color:#182238;border-radius:12px;font-size:48px;box-shadow:inset 0 4px 8px #0002,0 8px 18px #0005}.machine p{margin:14px 0 0;color:var(--muted);font-size:13px}
+.dice{font-size:68px;letter-spacing:10px;color:var(--gold);text-shadow:0 5px 25px #ffc85755}
+.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:18px}.field{flex:1;min-width:110px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field input{width:100%;background:#0b1120;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;font:inherit}
+.primary{background:linear-gradient(100deg,var(--gold),#ff9b55);color:#211708;min-width:132px;box-shadow:0 8px 24px #ffc85724}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#253149;color:#dce7fa}
+.message{min-height:25px;margin:13px 0 0;font-weight:700;color:var(--cyan)}.message.win{color:var(--green)}.message.lose{color:#ff8cae}
+.rules{display:grid;gap:12px}.rule{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:#ffffff06}.rule span{font-size:22px}.rule b{display:block}.rule small{color:var(--muted)}
+.history{margin-top:18px}.history-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff10;color:var(--muted);font-size:13px}.history-row strong{color:var(--text)}
+footer{text-align:center;color:#71809a;font-size:12px;padding:28px 15px;border-top:1px solid #ffffff12}.notice{margin:22px auto 0;max-width:760px;padding:12px 15px;border:1px solid #ffc85744;border-radius:12px;color:#d6c9a7;background:#ffc8570b;font-size:12px}
+@media(max-width:760px){header{padding:16px 4vw}.layout{grid-template-columns:1fr}main{margin-top:22px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ <b>KASINO</b> / PLAY</div><div class="pill">● VAIN LEIKKIRAHAA</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Tervetuloa peliaulaan</div><h1>ONNENPYÖRÄ PYÖRII.</h1><p>Pelaa huvin vuoksi. Ei oikeaa rahaa — vain virtuaalisia pelimerkkejä.</p>
+<div class="stats"><div class="stat"><small>Pelimerkit</small><strong id="balance">1 000</strong></div><div class="stat"><small>Voitot yhteensä</small><strong id="wins">0</strong></div><div class="stat"><small>Pelikierrokset</small><strong id="rounds">0</strong></div></div></section>
+<div class="layout">
+<section class="panel"><h2>🎮 Pelipöytä</h2><p class="sub">Valitse peli ja kokeile onneasi.</p>
+<div class="game-tabs"><button class="tab active" id="slotsTab" type="button">🎰 Kolikkopeli</button><button class="tab" id="diceTab" type="button">🎲 Noppapeli</button></div>
+<div class="machine"><div id="slotView"><div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">⭐</div><div class="reel" id="r3">🍋</div></div><p>Kolme samaa symbolia = iso voitto</p></div><div id="diceView" hidden><div class="dice" id="dice">⚄ ⚂</div><p>Arvaa noppien summa. Yli 7 voittaa 2× panoksen.</p></div></div>
+<div class="controls"><div class="field"><label for="bet">Panos (1–10 000)</label><input id="bet" type="number" min="1" max="10000" step="1" value="25"></div><button class="primary" id="play" type="button">PELAA</button></div>
+<div class="message" id="message" aria-live="polite">Onnea peliin!</div>
+</section>
+<aside class="panel"><h2>✨ Peliohjeet</h2><p class="sub">Yksinkertaiset säännöt, vain demopisteillä.</p><div class="rules"><div class="rule"><span>🎰</span><div><b>Kolikkopeli</b><small>Kolme samaa symbolia: 5× panos. Kaksi samaa: 2× panos. Muuten panos häviää.</small></div></div><div class="rule"><span>🎲</span><div><b>Noppapeli</b><small>Heitä kahta noppaa. Summa 8–12: 2× panos. Muuten panos häviää.</small></div></div><div class="rule"><span>💡</span><div><b>Ilmainen demo</b><small>Saldosi tallentuu tähän selaimeen. Voit nollata sen milloin vain.</small></div></div></div><div class="history"><h2 style="font-size:16px;margin-top:22px">Viimeisimmät kierrokset</h2><div id="history"><div class="history-row">Ei vielä kierroksia.</div></div></div><button class="secondary" id="reset" type="button" style="width:100%;margin-top:16px">Nollaa pelisaldo</button></aside>
+</div>
+<div class="notice">Tämä on viihteellinen demopeli. Pelimerkeillä ei ole rahallista arvoa, eikä sivulla voi tallettaa tai kotiuttaa rahaa. Pelaa vastuullisesti.</div>
+</main>
+<footer>© 2026 KASINO PLAY · Ilmainen selain-demo · Ei rahapelaamista</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://zmvjwdzrytdtueiggpgc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DWA-Fxj3FJyHcem-Il04OQ_GUgCtl6P";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const symbols = ["🍒","🍋","🍇","⭐","💎","🔔"];
+let balance = Number(localStorage.getItem("kasino_balance") || 1000);
+let wins = Number(localStorage.getItem("kasino_wins") || 0);
+let rounds = Number(localStorage.getItem("kasino_rounds") || 0);
+let game = "slots", busy = false;
+const $ = id => document.getElementById(id);
+function render(){ $("balance").textContent=balance.toLocaleString("fi-FI");$("wins").textContent=wins.toLocaleString("fi-FI");$("rounds").textContent=rounds.toLocaleString("fi-FI");localStorage.setItem("kasino_balance",balance);localStorage.setItem("kasino_wins",wins);localStorage.setItem("kasino_rounds",rounds); }
+function say(text,kind=""){ $("message").textContent=text;$("message").className="message "+kind; }
+function addHistory(label,net){const row=document.createElement("div");row.className="history-row";const left=document.createElement("span");left.textContent=label;const right=document.createElement("strong");right.textContent=(net>=0?"+":"")+net.toLocaleString("fi-FI")+" merkkiä";right.style.color=net>=0?"#70e1a1":"#ff8cae";row.append(left,right);$("history").prepend(row);while($("history").children.length>5)$("history").lastChild.remove();}
+function record(gameName,bet,payout){if(!db)return;db.from("demo_game_rounds").insert({game:gameName,bet,payout,net_result:payout-bet}).then(({error})=>{if(error)console.info("Demo-kierroksen tilastotallennus ei onnistunut.");});}
+$("slotsTab").onclick=()=>switchGame("slots");$("diceTab").onclick=()=>switchGame("dice");
+function switchGame(next){game=next;$("slotsTab").classList.toggle("active",game==="slots");$("diceTab").classList.toggle("active",game==="dice");$("slotView").hidden=game!=="slots";$("diceView").hidden=game!=="dice";say("Valittu peli: "+(game==="slots"?"kolikkopeli":"noppapeli"));}
+$("play").onclick=async()=>{if(busy)return;const bet=Number($("bet").value);if(!Number.isInteger(bet)||bet<1||bet>10000){say("Syötä panos väliltä 1–10 000.","lose");return;}if(bet>balance){say("Pelimerkit eivät riitä tähän panokseen.","lose");return;}busy=true;$("play").disabled=true;balance-=bet;let payout=0;
+if(game==="slots"){for(let i=0;i<12;i++){ $("r1").textContent=symbols[Math.random()*symbols.length|0];$("r2").textContent=symbols[Math.random()*symbols.length|0];$("r3").textContent=symbols[Math.random()*symbols.length|0];await new Promise(r=>setTimeout(r,65));}const a=$("r1").textContent,b=$("r2").textContent,c=$("r3").textContent;if(a===b&&b===c)payout=bet*5;else if(a===b||b===c||a===c)payout=bet*2;}
+else{const a=1+(Math.random()*6|0),b=1+(Math.random()*6|0);$("dice").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][a-1]+" "+["⚀","⚁","⚂","⚃","⚄","⚅"][b-1];if(a+b>=8)payout=bet*2;}
+balance+=payout;rounds++;if(payout>bet)wins++;render();const net=payout-bet;const name=game==="slots"?"Kolikkopeli":"Noppapeli";say(payout>bet?"Voitto! Sait "+payout.toLocaleString("fi-FI")+" merkkiä.":"Ei voittoa tällä kertaa. Kokeile uudelleen!",payout>bet?"win":"lose");addHistory(name,net);record(game,bet,payout);busy=false;$("play").disabled=false;};
+$("reset").onclick=()=>{if(!confirm("Nollataanko saldo 1 000 pelimerkkiin?"))return;balance=1000;wins=0;rounds=0;$("history").innerHTML='<div class="history-row">Ei vielä kierroksia.</div>';render();say("Saldo nollattu. Hauskaa peliä!","win");};
+render();
+</script>
+</body></html>
